@@ -282,6 +282,74 @@ describe("AppsPage installation channels", () => {
       ).toBeNull(),
     );
   });
+  it.each([
+    "replaced",
+    "retargeted",
+    "ambiguous",
+    "unverified",
+    "unchanged",
+  ] as const)(
+    "checks the displayed default before upgrading a multi-copy CLI (%s)",
+    async (scenario) => {
+      outdated.clear();
+      outdated.add("kimi");
+      const primary = candidate(null, {
+        path: "/bin/kimi",
+        real_path: "/v1/kimi",
+        source: "curl",
+      });
+      const other = candidate(null, {
+        path: "/npm/kimi",
+        source: "npm",
+        is_path_default: false,
+      });
+      mocks.listToolInstallations.mockResolvedValue([
+        {
+          tool: "kimi",
+          installs: [
+            scenario === "unverified"
+              ? { ...primary, real_path: undefined }
+              : primary,
+            other,
+          ],
+        },
+      ]);
+      mocks.getToolInstallationReports.mockResolvedValue([]);
+      const installs = {
+        replaced: [{ ...other, is_path_default: true }],
+        retargeted: [{ ...primary, real_path: "/v2/kimi" }, other],
+        ambiguous: [{ ...primary, is_path_default: false }, other],
+        unverified: [primary],
+        unchanged: [primary],
+      }[scenario];
+      mocks.probeToolInstallations.mockResolvedValue([
+        report("kimi", { installs, confirmation_token: "checked-snapshot" }),
+      ]);
+      await renderApps();
+      await userEvent.click(updateButton("Kimi Code"));
+      if (scenario === "unchanged") {
+        await waitFor(() =>
+          expect(mocks.runToolLifecycleAction).toHaveBeenCalledWith(
+            ["kimi"],
+            "update",
+            {},
+            undefined,
+            "checked-snapshot",
+          ),
+        );
+      } else {
+        await waitFor(() =>
+          expect(mocks.warning).toHaveBeenCalledWith(
+            "settings.toolUpgradeTargetChanged",
+            expect.objectContaining({ description: primary.path }),
+          ),
+        );
+        expect(mocks.runToolLifecycleAction).not.toHaveBeenCalled();
+        expect(updateButton("Kimi Code")).toBeEnabled();
+      }
+    },
+  );
+
   it("shows the primary update once in the multi-copy version column", async () => {
     outdated.clear();
     outdated.add("opencode");

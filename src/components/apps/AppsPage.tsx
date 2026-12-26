@@ -1486,7 +1486,14 @@ function ToolRow({
           : action === "update" && primaryUpdatePlan
             ? () =>
                 tools.handleSelectInstallUpdate(tool, rows, primaryUpdatePlan)
-            : () => void tools.handleRunToolAction([tool], action)
+            : () =>
+                void tools.handleRunToolAction([tool], action, {
+                  expectedDefault:
+                    action === "update" &&
+                    (rows.length > 1 || (reportedInstalls?.length ?? 0) > 1)
+                      ? primaryInstall
+                      : undefined,
+                })
       }
       disabled={isVersionLoading || isBusy}
       aria-busy={isBusy}

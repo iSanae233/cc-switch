@@ -1089,6 +1089,7 @@
     "toolConflictNotRunnable": "не запускается",
     "toolDiagnoseNoConflict": "Конфликтующих установок не найдено",
     "toolDiagnoseConflicts": "Инструментов с несколькими установками: {{count}}; списки раскрыты в их строках",
+    "toolUpgradeTargetChanged": "Не удалось подтвердить исходную установку. Обновление отменено. Проверьте обновления ещё раз.",
     "toolDiagnoseFailed": "Диагностика не удалась",
     "toolUpgradeConfirmTitle": "Подтвердите цель обновления",
     "toolUpgradeConfirmHint": "Перед обновлением проверьте указанные ниже установки и команды.",

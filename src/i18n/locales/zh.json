@@ -1089,6 +1089,7 @@
     "toolConflictNotRunnable": "无法运行",
     "toolDiagnoseNoConflict": "未发现安装冲突",
     "toolDiagnoseConflicts": "{{count}} 个工具有多处安装，冲突列表已在对应行展开",
+    "toolUpgradeTargetChanged": "无法确认原升级目标，已取消升级。请重新检查更新。",
     "toolDiagnoseFailed": "诊断失败",
     "toolUpgradeConfirmTitle": "确认升级位置",
     "toolUpgradeConfirmHint": "升级前，请确认下方列出的安装位置和命令。",

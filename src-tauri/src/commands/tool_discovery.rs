@@ -3211,6 +3211,8 @@ pub(super) fn enumerate_tool_installations_at(
 #[derive(Debug, serde::Serialize)]
 pub(super) struct ToolInstallLocation {
     path: String,
+    #[serde(serialize_with = "serialize_installation_path")]
+    real_path: std::path::PathBuf,
     source: &'static str,
     is_path_default: bool,
 }
@@ -3232,11 +3234,13 @@ pub(super) fn list_tool_install_locations(tool: &str) -> Vec<ToolInstallLocation
         locations.push(ToolInstallLocation {
             source: infer_install_source_for_install(tool, &default, &default),
             path: shown.display().to_string(),
+            real_path: default,
             is_path_default: true,
         });
     }
     locations.extend(located.into_iter().map(|install| ToolInstallLocation {
         path: install.path.display().to_string(),
+        real_path: install.real,
         source: install.source,
         is_path_default: install.is_path_default,
     }));

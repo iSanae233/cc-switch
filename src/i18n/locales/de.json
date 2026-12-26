@@ -1089,6 +1089,7 @@
     "toolConflictNotRunnable": "nicht ausführbar",
     "toolDiagnoseNoConflict": "Keine konkurrierenden Installationen gefunden",
     "toolDiagnoseConflicts": "{{count}} Tool(s) haben mehrere Installationen; die Listen sind in ihren Zeilen aufgeklappt",
+    "toolUpgradeTargetChanged": "Die ursprüngliche Installation konnte nicht bestätigt werden. Update abgebrochen. Bitte erneut nach Updates suchen.",
     "toolDiagnoseFailed": "Diagnose fehlgeschlagen",
     "toolUpgradeConfirmTitle": "Upgrade-Ziel bestätigen",
     "toolUpgradeConfirmHint": "Prüfe vor dem Upgrade die unten aufgeführten Installationen und Befehle.",

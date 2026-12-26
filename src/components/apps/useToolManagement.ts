@@ -134,6 +134,13 @@ export function availableInstallationUpdate(
     : undefined;
 }
 
+// Match the backend default_install: never guess between unmarked copies.
+function defaultCopyOf(installs: ToolInstallation[]) {
+  return installs.length === 1
+    ? installs[0]
+    : installs.find((copy) => copy.is_path_default);
+}
+
 function previewInstallationUpdate(
   tool: ToolName,
   installs: ToolInstallation[],
@@ -1371,10 +1378,7 @@ export function useToolManagement(
                 (preview) => preview.tool === toolName && !preview.update_plan,
               );
               const defaultCopy =
-                defaultPreview?.installs.find((copy) => copy.is_path_default) ??
-                (defaultPreview?.installs.length === 1
-                  ? defaultPreview.installs[0]
-                  : undefined);
+                defaultPreview && defaultCopyOf(defaultPreview.installs);
               if (
                 defaultPreview &&
                 (!defaultCopy ||
@@ -1931,6 +1935,7 @@ export function useToolManagement(
         installMethod?: InstallMethod;
         selectedPreviews?: ToolUpgradePreview[];
         defaultTools?: ToolName[];
+        expectedDefault?: ToolInstallation;
       },
     ) => {
       const toolNames = requestedTools.filter(
@@ -1980,6 +1985,7 @@ export function useToolManagement(
             fromBatchEntry && Boolean(options?.defaultTools?.includes(tool))
           );
         });
+        const expected = options?.expectedDefault;
         let reports: ToolInstallationReport[] = [];
         try {
           if (unplannedTools.length) {
@@ -2020,7 +2026,7 @@ export function useToolManagement(
                 (toolManagementState.installReports?.[tool]?.installs.length ??
                   0) > 1,
             );
-            if (hasMultipleCopies) {
+            if (expected || hasMultipleCopies) {
               toast.warning(t("settings.toolDiagnoseFailed"), {
                 description: extractErrorMessage(error) || undefined,
                 closeButton: true,
@@ -2029,6 +2035,28 @@ export function useToolManagement(
               toolsToRelease = [];
               await executeRun(toolNames, action, wslOverrides);
             }
+            return;
+          }
+        }
+        if (expected) {
+          const report = reports.find(({ tool }) => tool === toolNames[0]);
+          const current = report && defaultCopyOf(report.installs);
+          const plan = report?.update_plan;
+          if (
+            !current?.runnable ||
+            current.path !== expected.path ||
+            current.source !== expected.source ||
+            !expected.real_path ||
+            current.real_path !== expected.real_path ||
+            (plan &&
+              (plan.path !== current.path ||
+                plan.real_path !== current.real_path)) ||
+            (!report?.unmanaged && !plan && !report?.confirmation_token)
+          ) {
+            toast.warning(t("settings.toolUpgradeTargetChanged"), {
+              description: expected.path,
+              closeButton: true,
+            });
             return;
           }
         }
@@ -2131,7 +2159,7 @@ export function useToolManagement(
             action,
             wslOverrides,
             undefined,
-            [],
+            expected ? eligibleReports : [],
             undefined,
             updatePlans,
           );

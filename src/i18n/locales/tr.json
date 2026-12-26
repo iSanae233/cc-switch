@@ -1089,6 +1089,7 @@
     "toolConflictNotRunnable": "çalıştırılamıyor",
     "toolDiagnoseNoConflict": "Çakışan kurulum bulunamadı",
     "toolDiagnoseConflicts": "{{count}} araçlarının birden fazla kurulumu vardır; listeler satırlarında genişletilir",
+    "toolUpgradeTargetChanged": "İlk kurulum doğrulanamadı. Güncelleme iptal edildi. Güncellemeleri yeniden denetleyin.",
     "toolDiagnoseFailed": "Teşhis başarısız oldu",
     "toolUpgradeConfirmTitle": "Yükseltme hedefini onaylayın",
     "toolUpgradeConfirmHint": "Yükseltmeden önce aşağıdaki kurulumları ve komutları kontrol edin.",

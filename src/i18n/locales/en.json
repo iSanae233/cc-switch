@@ -1089,6 +1089,7 @@
     "toolConflictNotRunnable": "can't run",
     "toolDiagnoseNoConflict": "No conflicting installations found",
     "toolDiagnoseConflicts": "{{count}} tool(s) have multiple installations; the lists are expanded on their rows",
+    "toolUpgradeTargetChanged": "Could not verify the original installation. Update canceled. Check for updates again.",
     "toolDiagnoseFailed": "Diagnosis failed",
     "toolUpgradeConfirmTitle": "Confirm upgrade target",
     "toolUpgradeConfirmHint": "Review the installations and commands listed below before upgrading.",

@@ -1089,6 +1089,7 @@
     "toolConflictNotRunnable": "実行不可",
     "toolDiagnoseNoConflict": "競合するインストールは見つかりませんでした",
     "toolDiagnoseConflicts": "{{count}} 個のツールに複数のインストールがあります。該当行に一覧を展開しました",
+    "toolUpgradeTargetChanged": "元のインストール先を確認できなかったため、更新を中止しました。もう一度更新を確認してください。",
     "toolDiagnoseFailed": "診断に失敗しました",
     "toolUpgradeConfirmTitle": "アップグレード先の確認",
     "toolUpgradeConfirmHint": "アップグレードの前に、以下のインストール先とコマンドを確認してください。",
